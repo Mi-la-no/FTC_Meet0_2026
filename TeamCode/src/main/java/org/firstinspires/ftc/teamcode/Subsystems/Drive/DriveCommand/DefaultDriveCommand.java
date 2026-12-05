@@ -12,6 +12,7 @@ public class DefaultDriveCommand extends CommandBase {
     private final DoubleSupplier driveSupplier;
     private final DoubleSupplier strafeSupplier;
     private final DoubleSupplier turnSupplier;
+    private static double DRIVE_SLOW_SCALE = 1;
 
     public DefaultDriveCommand(DriveSubsystem driveSubsystem, DoubleSupplier driveInput, DoubleSupplier strafeInput, DoubleSupplier turnInput) {
         this.driveSubsystem = driveSubsystem;
@@ -27,6 +28,6 @@ public class DefaultDriveCommand extends CommandBase {
 
     @Override
     public void execute() {
-        driveSubsystem.setDrivePower(driveSupplier.getAsDouble(), strafeSupplier.getAsDouble(), turnSupplier.getAsDouble());
+        driveSubsystem.setDrivePower(driveSupplier.getAsDouble()*DRIVE_SLOW_SCALE, strafeSupplier.getAsDouble()*DRIVE_SLOW_SCALE, turnSupplier.getAsDouble()*DRIVE_SLOW_SCALE);
     }
 }

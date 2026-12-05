@@ -13,9 +13,9 @@ public class ScoringSubsystem extends SubsystemBase {
     public DcMotorEx Shooter;
     public DcMotor IntakeBack;
     public double INIT = 0;
-    public static double FORWARD = 950;
-    public static double BACKWARD = -950;
-    public static double kp = 150;// 170
+    public static double FORWARD = 3500;
+    public static double BACKWARD = -3500;
+    public static double kp = 170;// 170
     public static double ki = 0;
     public static double kd = 0;
     public static double kf = 0;// 0

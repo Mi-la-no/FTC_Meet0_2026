@@ -77,7 +77,7 @@ public class MyRobot extends Robot {
             CommandScheduler.getInstance().setDefaultCommand(shooter, new SpinShooterCommand(shooter, ScoringSubsystem.ShooterState.FORWARD));
             CommandScheduler.getInstance().setDefaultCommand(intake, new ActuateIntakeCommand(intake, IntakeState.BACKWARD));
             Button driverSlowMode = new GamepadButton(driver, GamepadKeys.Button.LEFT_BUMPER);
-            Button shooterStart = new GamepadButton(operator, GamepadKeys.Button.RIGHT_BUMPER);
+            Button shooterStart = new GamepadButton(driver, GamepadKeys.Button.RIGHT_BUMPER);
             Button intakeRestart = new GamepadButton(operator, GamepadKeys.Button.DPAD_UP);
             Button intakeReverse = new GamepadButton(driver, GamepadKeys.Button.X);
 
@@ -136,19 +136,17 @@ public class MyRobot extends Robot {
                     driver::getRightX
             );
 
-            CommandScheduler.getInstance().setDefaultCommand(drive, defaultDriveCommand);
+            CommandScheduler.getInstance().setDefaultCommand(drive, slowModeCommand);
             CommandScheduler.getInstance().setDefaultCommand(shooter, new SpinShooterCommand(shooter, ScoringSubsystem.ShooterState.FORWARD));
             CommandScheduler.getInstance().setDefaultCommand(intake, new ActuateIntakeCommand(intake, IntakeState.BACKWARD));
             Button driverSlowMode = new GamepadButton(driver, GamepadKeys.Button.LEFT_BUMPER);
-            Button shooterStart = new GamepadButton(operator, GamepadKeys.Button.RIGHT_BUMPER);
-            Button autoDrive = new GamepadButton(driver, GamepadKeys.Button.DPAD_UP);
-            Button shooterReverse = new GamepadButton(operator, GamepadKeys.Button.A);
-            Button intakeShoot = new GamepadButton(driver, GamepadKeys.Button.X);
-            Button intakeReverse = new GamepadButton(driver, GamepadKeys.Button.DPAD_DOWN);
+            Button shooterStart = new GamepadButton(driver, GamepadKeys.Button.RIGHT_BUMPER);
+            Button intakeRestart = new GamepadButton(operator, GamepadKeys.Button.DPAD_UP);
+            Button intakeReverse = new GamepadButton(driver, GamepadKeys.Button.X);
 
             driverSlowMode
-                    .whenPressed(slowModeCommand)
-                    .whenReleased(defaultDriveCommand);
+                    .whenPressed(defaultDriveCommand)
+                    .whenReleased(slowModeCommand);
 
             /*autoDrive
                     .whenPressed(new AutoDriveCommand(drive))
@@ -162,15 +160,26 @@ public class MyRobot extends Robot {
                                     ))
                     .whenReleased(new SpinScoringIntakeCommand(scoringIntake, ScoringIntakeSubsystem.ScoringIntakeState.INIT));
 
-            shooterReverse
-                    .whenPressed(new SpinShooterCommand(shooter, ScoringSubsystem.ShooterState.BACKWARD))
-                    .whenReleased(new SpinScoringIntakeCommand(scoringIntake, ScoringIntakeSubsystem.ScoringIntakeState.INIT));;
+            intakeReverse
+                    .whenPressed(
+                            new ParallelCommandGroup
+                                    (
+                                            new ActuateIntakeCommand(intake, IntakeState.FORWARD),
+                                            new SpinScoringIntakeCommand(scoringIntake, ScoringIntakeSubsystem.ScoringIntakeState.REVERSE)
+                                    ))
+                    .whenReleased(
+                            new ParallelCommandGroup
+                                    (
+                                            new ActuateIntakeCommand(intake, IntakeState.BACKWARD),
+                                            new SpinScoringIntakeCommand(scoringIntake, ScoringIntakeSubsystem.ScoringIntakeState.INIT)
+                                    ));
 
             /*shooterStop
                     .whenPressed(new ParallelCommandGroup
                             (
                                     new SpinScoringIntakeCommand(scoringIntake, ScoringIntakeSubsystem.ScoringIntakeState.INIT)
                             ));*/
+
 
         }
     }
